@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop | Musa Auto Parts</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root{
+  --navy:#071c2c;
+  --orange:#ff6a00;
+  --light:#f4f6f8;
+  --dark:#111;
+  --gray:#555;
+  --white:#fff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Montserrat,sans-serif;}
+body{background:#f9f9f9;color:#333;line-height:1.6;}
+a{text-decoration:none;color:inherit;}
+h1,h2,h3,h4,h5,h6{line-height:1.2;}
+
+/* Header */
+header{
+  background:rgba(0,0,0,.85);
+  backdrop-filter:blur(8px);
+  color:#fff;
+  padding:18px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  width:100%;
+  top:0;
+  z-index:999;
+  transition:.3s;
+  position:relative;
+}
+header h1{font-size:26px;font-weight:700;letter-spacing:1px;}
+nav{display:flex;align-items:center;}
+nav a{color:#fff;margin:0 14px;font-weight:500;transition:.3s;}
+nav a:hover{color:var(--orange);}
+
+/* Mobile menu toggle */
+.mobile-menu{
+  display:none;
+  flex-direction:column;
+  cursor:pointer;
+}
+.mobile-menu span{
+  width:25px;height:3px;background:#fff;margin:4px 0;
+  transition:.3s;
+}
+
+/* ================= SECTION ================= */
+.container{
+  padding:110px 6%;
+  background:#f4f6f9;
+}
+
+.section-title{
+  font-size:36px;
+  text-align:center;
+  margin-bottom:60px;
+  font-weight:700;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:50px;
+}
+
+/* ================= PRODUCT CARD (SAME AS FEATURE) ================= */
+
+.card{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  background:#fff;
+  padding:30px;
+  border-radius:24px;
+  box-shadow:0 25px 60px rgba(0,0,0,.08);
+  transition:.4s;
+}
+
+.card:hover{
+  transform:translateY(-15px);
+  box-shadow:0 35px 80px rgba(0,0,0,.15);
+}
+
+.card img{
+  width:100%;
+  height:220px;
+  object-fit:contain;
+  margin-bottom:25px;
+  transition:.4s;
+}
+
+.card:hover img{
+  transform:scale(1.05);
+}
+
+.card h3{
+  font-size:20px;
+  font-weight:600;
+  margin-bottom:10px;
+  color:var(--navy);
+}
+
+.price{
+  font-size:18px;
+  font-weight:700;
+  color:var(--orange);
+  margin-bottom:20px;
+}
+
+.btn{
+  margin-top:auto;
+  width:100%;
+  padding:14px;
+  border-radius:50px;
+  border:none;
+  background:var(--orange);
+  color:#fff;
+  font-weight:600;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 12px 30px rgba(255,106,0,.35);
+}
+
+/* Footer */
+footer{
+  background:#0c0c0c;
+  color:#aaa;
+  padding:60px 6% 30px;
+  font-size:15px;
+}
+.footer-container{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:30px;
+  margin-bottom:30px;
+}
+.footer-col h3{
+  color:#fff;
+  margin-bottom:15px;
+  font-size:18px;
+}
+.footer-col p, .footer-col li, .footer-col a{
+  color:#aaa;
+  text-decoration:none;
+  line-height:1.8;
+}
+.footer-col ul{
+  list-style:none;
+  padding:0;
+}
+.footer-col li a:hover{
+  color:var(--orange);
+}
+.footer-col a .fa{
+  margin-left:8px;
+  color:#4267B2;
+}
+
+.footer-col a.facebook .fa{color:#1100ff;}
+.footer-col a.facebook .fa {
+  transition: .3s;
+}
+
+.footer-col a.facebook:hover {
+  color: #1100ff;
+}
+
+.footer-col a.instagram .fa{color:#E1306C;}
+.footer-col a.instagram .fa {
+  transition: .3s;
+}
+
+.footer-col a.instagram:hover {
+  color: #E1306C;
+}
+
+.footer-col a.linkedin .fa{color:#0A66C2;}
+.footer-col a.linkedin .fa {
+  transition: .3s;
+}
+
+.footer-col a.linkedin:hover {
+  color: #0A66C2;
+}
+
+.footer-col a.whatsapp .fa{color:#25D366;}
+.footer-col a.whatsapp .fa {
+  transition: .3s;
+}
+
+.footer-col a.whatsapp:hover {
+  color: #25D366;
+}
+
+.footer-bottom{
+  text-align:center;
+  border-top:1px solid #222;
+  padding-top:15px;
+  font-size:14px;
+  color:#888;
+}
+
+/* Responsive */
+@media screen and (max-width:768px){
+  nav{display:none;position:absolute;top:60px;left:0;width:100%;background:#071c2c;flex-direction:column;text-align:center;}
+  nav a{margin:10px 0;font-size:18px;}
+  nav.active{display:flex;}
+  .mobile-menu{display:flex;}
+  .footer-container{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header id="header">
+<h1>Musa Auto Parts</h1>
+<div class="mobile-menu" onclick="toggleMenu()">
+  <span></span><span></span><span></span>
+</div>
+<nav id="nav-links">
+  <a href="index.html">Home</a>
+  <a href="shop.html">Shop</a>
+  <a href="#dealers">Dealers</a>
+  <a href="#cart">Cart (<span id="cartCount">0</span>)</a>
+  <a href="login.html">Login</a>
+</nav>
+</header>
+
+<!-- SHOP SECTION -->
+<section class="container">
+  <h2 class="section-title">All Products</h2>
+  <div class="grid" id="shopProducts"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-container">
+    <div class="footer-col">
+      <h3>Musa Cable House</h3>
+      <p>Premium motorcycle & auto spare parts trusted nationwide since 1995.</p>
+    </div>
+    <div class="footer-col">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="#dealers">Dealers</a></li>
+        <li><a href="#cart">Cart</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Contact Info</h3>
+      <p>Phone: <a href="tel:+923039144304">+92 303 9144304</a></p>
+      <p>Email: <a href="mailto:info@musacablehouse.com">info@musacablehouse.com</a></p>
+      <p>Office: 123 Industrial Area, Lahore, Pakistan</p>
+    </div>
+    <div class="footer-col">
+      <h3>Follow Us</h3>
+      <p>
+        <a href="#" target="_blank" class="facebook"><i class="fab fa-facebook-f"></i> Facebook</a><br>
+        <a href="#" target="_blank" class="instagram"><i class="fab fa-instagram"></i> Instagram</a><br>
+        <a href="#" target="_blank" class="linkedin"><i class="fab fa-linkedin-in"></i> LinkedIn</a><br>
+        <a href="#" target="_blank" class="whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Musa Auto Parts | All Rights Reserved</p>
+  </div>
+</footer>
+
+<script>
+// Mobile menu toggle
+function toggleMenu() {
+  document.getElementById('nav-links').classList.toggle('active');
+}
+
+const products = [
+  {name:"Brake Cable Pro",price:110,img:"b.png"},
+  {name:"Clutch Cable Ultra",price:85,img:"c.jpg"},
+  {name:"Race Performance Cable",price:85,img:"r.jpg"},
+  {name:"Meter Precision Cable",price:100,img:"m.jpg"},
+  {name:"Throttle Cable Premium",price:90,img:"t.jpg"},
+  {name:"Fuel Pump Cable",price:120,img:"f.jpg"}
+];
+
+function renderShop(){
+  const wrap = document.getElementById("shopProducts");
+  products.forEach(p=>{
+    wrap.innerHTML += `
+      <div class="card">
+        <img src="${p.img}" alt="${p.name}">
+        <h3>${p.name}</h3>
+        <p class="price">Rs ${p.price}</p>
+        <button class="btn">Add To Cart</button>
+      </div>
+    `;
+  });
+}
+
+renderShop();
+</script>
+
+</body>
+</html>

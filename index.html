@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Musa Auto Parts | Musa Cable House</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root{
+  --navy:#071c2c;
+  --orange:#ff6a00;
+  --light:#f4f6f8;
+  --dark:#111;
+  --gray:#555;
+  --white:#fff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Montserrat,sans-serif;}
+body{background:#f9f9f9;color:#333;line-height:1.6;}
+a{text-decoration:none;color:inherit;}
+h1,h2,h3,h4,h5,h6{line-height:1.2;}
+
+/* Header */
+header{
+  background:rgba(0,0,0,.85);
+  backdrop-filter:blur(8px);
+  color:#fff;
+  padding:18px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  width:100%;
+  top:0;
+  z-index:999;
+  transition:.3s;
+  position:relative;
+}
+header h1{font-size:26px;font-weight:700;letter-spacing:1px;}
+nav{display:flex;align-items:center;}
+nav a{color:#fff;margin:0 14px;font-weight:500;transition:.3s;}
+nav a:hover{color:var(--orange);}
+
+/* Mobile menu toggle */
+.mobile-menu{
+  display:none;
+  flex-direction:column;
+  cursor:pointer;
+}
+.mobile-menu span{
+  width:25px;height:3px;background:#fff;margin:4px 0;
+  transition:.3s;
+}
+
+/* Hero */
+.hero{
+  height:90vh;
+  background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.85)),url('bg.png') center/cover no-repeat;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  text-align:center;
+  padding-top:60px;
+}
+.hero h2{
+  font-size:52px;
+  font-weight:700;
+  margin-bottom:20px;
+  letter-spacing:1px;
+  background: linear-gradient(90deg,#fff,#ff6a00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero p{opacity:.9;margin-bottom:25px;font-size:20px;}
+.hero .btn{
+  background:var(--orange);
+  color:#fff;
+  padding:16px 40px;
+  border-radius:40px;
+  border:none;
+  cursor:pointer;
+  font-weight:600;
+  transition:.3s;
+}
+.hero .btn:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 30px rgba(255,106,0,.4);
+}
+
+/* Sections */
+.container{padding:80px 6%;}
+.section-title{
+  font-size:36px;
+  margin-bottom:40px;
+  font-weight:700;
+  text-align:center;
+  position:relative;
+}
+.section-title::after{
+  content:"";
+  width:60px;
+  height:4px;
+  background:var(--orange);
+  display:block;
+  margin:12px auto 0;
+  border-radius:2px;
+}
+
+/* Features */
+.features{background:var(--light);padding:80px 6%;}
+.feature{
+  text-align:center;
+  padding:20px;
+  transition:.3s;
+}
+.feature:hover{transform:translateY(-8px);}
+.feature img{width:60px;margin-bottom:12px;filter:invert(0.3);}
+.feature h4{margin-top:10px;color:var(--navy);font-weight:600;}
+.feature p{font-size:15px;color:var(--gray)}
+
+/* Products Grid */
+.grid{
+  display:grid;
+  gap:30px;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+}
+.card{
+  background:#fff;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 8px 30px rgba(0,0,0,.08);
+  transition:.4s;
+}
+.card:hover{transform:translateY(-8px);}
+.card img{width:100%;height:200px;object-fit:cover;}
+.card-body{padding:20px;}
+.card-body h3{margin-bottom:10px;}
+.price{color:var(--orange);font-weight:700;margin-bottom:12px;}
+.card-body .btn{
+  display:inline-block;
+  padding:10px 20px;
+  background:var(--orange);
+  color:#fff;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  font-weight:600;
+  transition:.3s;
+}
+.card-body .btn:hover{
+  background:#e65c00;
+  transform:translateY(-3px);
+  box-shadow:0 8px 20px rgba(255,106,0,.4);
+}
+
+/* Testimonials */
+.testimonial{
+  background:#fff;
+  border-radius:14px;
+  padding:30px;
+  box-shadow:0 6px 25px rgba(0,0,0,.08);
+  text-align:center;
+}
+.testimonial img{
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  object-fit:cover;
+  margin-bottom:15px;
+}
+.testimonial h4{color:var(--navy);margin-bottom:5px;font-weight:600;}
+.testimonial span{display:block;color:var(--gray);font-size:14px;margin-bottom:10px;}
+.testimonial p{font-style:italic;color:#555;}
+
+/* Cart & Form */
+.cart-item{
+  display:flex;
+  justify-content:space-between;
+  padding:12px 0;
+  border-bottom:1px solid #ddd;
+}
+.cart-item span.qty{margin:0 8px;}
+.form-card{
+  max-width:420px;
+  margin:auto;
+  padding:30px;
+  border-radius:14px;
+  box-shadow:0 10px 40px rgba(0,0,0,.1);
+  background:#fff;
+}
+.admin{background:#111;color:#fff;padding:40px;}
+.hidden{display:none;}
+.btn{cursor:pointer;}
+
+/* Footer */
+footer{
+  background:#0c0c0c;
+  color:#aaa;
+  padding:60px 6% 30px;
+  font-size:15px;
+}
+.footer-container{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:30px;
+  margin-bottom:30px;
+}
+.footer-col h3{
+  color:#fff;
+  margin-bottom:15px;
+  font-size:18px;
+}
+.footer-col p, .footer-col li, .footer-col a{
+  color:#aaa;
+  text-decoration:none;
+  line-height:1.8;
+}
+.footer-col ul{
+  list-style:none;
+  padding:0;
+}
+.footer-col li a:hover{
+  color:var(--orange);
+}
+.footer-col a .fa{
+  margin-left:8px;
+  color:#4267B2;
+}
+.footer-col a.facebook .fa{color:#1100ff;}
+.footer-col a.facebook .fa {
+  transition: .3s;
+}
+
+.footer-col a.facebook:hover {
+  color: #1100ff;
+}
+
+.footer-col a.instagram .fa{color:#E1306C;}
+.footer-col a.instagram .fa {
+  transition: .3s;
+}
+
+.footer-col a.instagram:hover {
+  color: #E1306C;
+}
+
+.footer-col a.linkedin .fa{color:#0A66C2;}
+.footer-col a.linkedin .fa {
+  transition: .3s;
+}
+
+.footer-col a.linkedin:hover {
+  color: #0A66C2;
+}
+
+.footer-col a.whatsapp .fa{color:#25D366;}
+.footer-col a.whatsapp .fa {
+  transition: .3s;
+}
+
+.footer-col a.whatsapp:hover {
+  color: #25D366;
+}
+
+.footer-bottom{
+  text-align:center;
+  border-top:1px solid #222;
+  padding-top:15px;
+  font-size:14px;
+  color:#888;
+}
+
+/* Responsive */
+@media screen and (max-width:768px){
+  nav{display:none;position:absolute;top:60px;left:0;width:100%;background:#071c2c;flex-direction:column;text-align:center;}
+  nav a{margin:10px 0;font-size:18px;}
+  nav.active{display:flex;}
+  .mobile-menu{display:flex;}
+  .footer-container{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+}
+
+/* ============================= */
+/* ELEGANT FAQ SECTION */
+/* ============================= */
+
+#faqs {
+  background: #f4f6f9;
+  padding: 100px 6%;
+}
+
+.faq-item {
+  background: #fff;
+  border-radius: 18px;
+  margin-bottom: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,.08);
+  overflow: hidden;
+  transition: all .3s ease;
+}
+
+.faq-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(0,0,0,.12);
+}
+
+/* Question Row */
+.faq-question {
+  padding: 22px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.faq-question h4 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.faq-question i {
+  font-size: 14px;
+  color: var(--orange);
+  transition: transform .3s ease;
+}
+
+/* Answer */
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .4s ease, padding .3s ease;
+  padding: 0 25px;
+}
+
+.faq-answer p {
+  padding-bottom: 20px;
+  color: var(--gray);
+  line-height: 1.7;
+}
+
+/* Active State */
+.faq-item.active .faq-answer {
+  max-height: 200px;
+  padding-top: 10px;
+}
+
+.faq-item.active .faq-question i {
+  transform: rotate(180deg);
+}
+
+/* ============================= */
+/* FEATURE PRODUCTS FIXED PRO   */
+/* ============================= */
+
+/* Better section background */
+.container:nth-of-type(3){
+  background: #f4f6f9;
+  padding-top: 110px;
+  padding-bottom: 110px;
+}
+
+/* Grid spacing */
+#products{
+  gap: 50px;
+}
+
+/* Card structure */
+#products .card{
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.08);
+  transition: all .4s ease;
+  padding: 30px;
+}
+
+/* Clean image container */
+#products .card img{
+  width: 100%;
+  height: 220px;
+  object-fit: contain;   /* KEY FIX */
+  margin-bottom: 25px;
+  transition: transform .4s ease;
+}
+
+/* Hover effect */
+#products .card:hover{
+  transform: translateY(-15px);
+  box-shadow: 0 35px 80px rgba(0,0,0,0.15);
+}
+
+#products .card:hover img{
+  transform: scale(1.05);
+}
+
+/* Typography */
+#products .card-body{
+  padding: 0;
+}
+
+#products .card-body h3{
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--navy);
+}
+
+#products .price{
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* Button pinned properly */
+#products .btn{
+  margin-top: auto;
+  width: 100%;
+  padding: 14px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: .3s ease;
+}
+
+#products .btn:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(255,106,0,.35);
+}
+
+</style>
+</head>
+<body>
+
+<header id="header">
+<h1>Musa Auto Parts</h1>
+<div class="mobile-menu" onclick="toggleMenu()">
+  <span></span><span></span><span></span>
+</div>
+<nav id="nav-links">
+  <a href="#home">Home</a>
+  <a href="shop.html">Shop</a>
+  <a href="#dealers">Dealers</a>
+  <a href="#cart">Cart (<span id="cartCount">0</span>)</a>
+  <a href="login.html">Login</a>
+</nav>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <h2>Premium Motorcycle & Auto Spare Parts</h2>
+  <p>High-quality cables, brakes, clutches, meters & more – trusted by dealers nationwide since 1995.</p>
+  <a href="#shop" class="btn">Explore Products</a>
+</section>
+
+<!-- About -->
+<section class="container" id="about">
+<h2 class="section-title">About Musa Cable House</h2>
+<div style="max-width:900px;margin:auto;font-size:18px;color:#555;">
+<p>Musa Cable House has been a leading manufacturer and supplier of high-quality motorcycle and automotive spare parts for over 25 years. Our mission is to deliver reliable, precision-engineered components that keep vehicles performing at their best.</p>
+<p>We specialize in brake cables, clutch cables, speedometer and meter cables, throttle cables, and custom motorcycle and auto components. Our products are designed for durability, efficiency, and safety, making us a trusted partner for dealerships, workshops, and individual mechanics across Pakistan and beyond.</p>
+</div>
+</section>
+
+<!-- Features / Why Dealers Trust Musa -->
+<section class="features">
+<h2 class="section-title">Why Dealers Trust Musa</h2>
+<div class="grid">
+  <div class="feature"><img src="https://img.icons8.com/ios-filled/100/000000/engineering.png"><h4>Precision Manufacturing</h4><p>Every component is engineered with advanced machinery and strict quality standards.</p></div>
+  <div class="feature"><img src="https://img.icons8.com/ios-filled/100/000000/delivery.png"><h4>Fast Bulk Supply</h4><p>Large quantities delivered promptly to dealers with reliable logistics.</p></div>
+  <div class="feature"><img src="https://img.icons8.com/ios-filled/100/000000/guarantee.png"><h4>Reliable Quality</h4><p>Rigorous testing ensures each part performs flawlessly.</p></div>
+  <div class="feature"><img src="https://img.icons8.com/ios-filled/100/000000/motorcycle.png"><h4>Motorcycle & Auto Specialists</h4><p>Our team knows the market needs and delivers exactly what dealers require.</p></div>
+</div>
+</section>
+
+<!-- Feature Products -->
+<section class="container">
+<h2 class="section-title">Feature Products</h2>
+<div class="grid" id="products"></div>
+</section>
+
+<!-- Product Categories with description -->
+<section class="container" id="shop">
+  <h2 class="section-title">Product Categories</h2>
+  <div class="grid" id="categories"></div>
+</section>
+
+<!-- Bulk Dealer Orders -->
+<section class="container hidden" id="dealers">
+<h2 class="section-title">Bulk Dealer Orders</h2>
+<div style="max-width:900px;margin:auto;font-size:17px;color:#555;margin-bottom:20px;">
+<p>Dealers can place bulk orders directly through our website. Enter the quantity, submit your request, and our team will process it immediately. Special discounts apply for orders above 50 units. For custom quantities or special products, contact our support team for personalized assistance.</p>
+</div>
+<div class="grid" id="dealerProducts"></div>
+</section>
+
+<!-- Cart -->
+<section class="container hidden" id="cart">
+<h2 class="section-title">Shopping Cart</h2>
+<div id="cartItems"></div>
+<h3>Total: $<span id="total">0</span></h3>
+<button class="btn" onclick="checkout()">Checkout</button>
+</section>
+
+<!-- Testimonials -->
+<section class="container">
+<h2 class="section-title">Testimonials</h2>
+<div class="grid">
+  <div class="testimonial">
+    <img src="https://randomuser.me/api/portraits/men/11.jpg" alt="Ali">
+    <h4>Ali</h4>
+    <span>Lahore</span>
+    <p>"Musa Auto Parts has never let us down. Quality and delivery are always top-notch!"</p>
+  </div>
+  <div class="testimonial">
+    <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="Ahmed">
+    <h4>Ahmed</h4>
+    <span>Karachi</span>
+    <p>"Their bulk order system makes our supply chain smooth and reliable."</p>
+  </div>
+  <div class="testimonial">
+    <img src="https://randomuser.me/api/portraits/women/33.jpg" alt="Sana">
+    <h4>Sana</h4>
+    <span>Islamabad</span>
+    <p>"High-quality cables that last longer than other brands. Excellent customer service!"</p>
+  </div>
+  <div class="testimonial">
+    <img src="https://randomuser.me/api/portraits/men/44.jpg" alt="Bilal">
+    <h4>Bilal</h4>
+    <span>Multan</span>
+    <p>"Trusted supplier for over 10 years. Musa never compromises on quality or delivery."</p>
+  </div>
+</div>
+</section>
+
+<!-- FAQs -->
+<section class="container" id="faqs">
+  <h2 class="section-title">FAQs</h2>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="toggleFAQ(this)">
+      <h4>What types of cables do you supply?</h4>
+      <i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="faq-answer">
+      <p>Brake, clutch, speedometer, throttle, and custom motorcycle/auto cables.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="toggleFAQ(this)">
+      <h4>Can I order in bulk?</h4>
+      <i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="faq-answer">
+      <p>Yes, we offer bulk order discounts for dealers and workshops.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="toggleFAQ(this)">
+      <h4>Do you ship nationwide?</h4>
+      <i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="faq-answer">
+      <p>Yes, we ship to all major cities in Pakistan and can arrange international shipping.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="toggleFAQ(this)">
+      <h4>Are your products guaranteed?</h4>
+      <i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="faq-answer">
+      <p>Yes, all products go through strict quality checks and come with a durability guarantee.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="toggleFAQ(this)">
+      <h4>Can I request custom sizes or industrial cables?</h4>
+      <i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="faq-answer">
+      <p>Absolutely. Contact us with specifications and our team will prepare a solution.</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- Login -->
+<section class="container hidden" id="login">
+<div class="form-card">
+<h2>Dealer Login</h2>
+<input id="email" placeholder="Email">
+<input id="pass" type="password" placeholder="Password">
+<button class="btn" onclick="login()">Login</button>
+</div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-container">
+    <div class="footer-col">
+      <h3>Musa Cable House</h3>
+      <p>Leading manufacturer & supplier of high-quality motorcycle and automotive spare parts since 1995. Precision-engineered products trusted nationwide by dealers and workshops.</p>
+    </div>
+    <div class="footer-col">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="#dealers">Dealers</a></li>
+        <li><a href="#cart">Cart</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Contact Info</h3>
+      <p>Phone: <a href="tel:+923039144304">+92 303 9144304</a></p>
+      <p>Email: <a href="mailto:info@musacablehouse.com">info@musacablehouse.com</a></p>
+      <p>Office: 123 Industrial Area, Lahore, Pakistan</p>
+    </div>
+    <div class="footer-col">
+      <h3>Follow Us</h3>
+      <p>
+        <a href="#" target="_blank" class="facebook"><i class="fab fa-facebook-f"></i> Facebook</a><br>
+        <a href="#" target="_blank" class="instagram"><i class="fab fa-instagram"></i> Instagram</a><br>
+        <a href="#" target="_blank" class="linkedin"><i class="fab fa-linkedin-in"></i> LinkedIn</a><br>
+        <a href="#" target="_blank" class="whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Musa Auto Parts | All Rights Reserved</p>
+  </div>
+</footer>
+
+<script>
+// Mobile menu toggle
+function toggleMenu() {
+  document.getElementById('nav-links').classList.toggle('active');
+}
+
+// Products data
+const products = [
+  {id: 1, name: 'Brake Cable Pro', price: 110, img: 'b.png'},
+  {id: 2, name: 'Clutch Cable Ultra', price: 85, img: 'c.jpg'},
+  {id: 3, name: 'Race Performance Cable', price: 85, img: 'r.jpg'},
+  {id: 4, name: 'Meter Precision Cable', price: 100, img: 'm.jpg'},
+  {id: 5, name: 'Throttle Cable Premium', price: 90, img: 't.jpg'},
+  {id: 6, name: 'Fuel Pump Cable', price: 120, img: 'f.jpg'}
+];
+
+// Categories data with Font Awesome icons
+const categories = [
+  {name: 'Brake Cables', icon: 'fa-solid fa-motorcycle' , desc: 'Standard, performance, and racing cables for motorcycles and scooters.'},
+  {name: 'Clutch Cables', icon: 'fa-solid fa-hand-rock', desc: 'Heavy-duty and precision clutch cables designed for long-lasting performance.'},
+  {name: 'Speedometer & Meter Cables', icon: 'fa-solid fa-tachometer-alt', desc: 'Accurate, durable, and easy-to-install cables.'},
+  {name: 'Throttle & Accelerator Cables', icon: 'fa-solid fa-gas-pump', desc: 'Smooth operation for all kinds of bikes and small vehicles.'},
+  {name: 'Custom & Industrial Cables', icon: 'fa-solid fa-cogs', desc: 'Tailored solutions for workshop needs and bulk orders.'},
+  {name: 'Accessories & Parts', icon: 'fa-solid fa-wrench', desc: 'Nuts, bolts, cable guides, springs, and mounting components.'}
+];
+
+// Cart
+let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+
+// Render products
+function renderProducts() {
+  const wrap = document.getElementById('products');
+  const dealerWrap = document.getElementById('dealerProducts');
+  wrap.innerHTML = '';
+  dealerWrap.innerHTML = '';
+
+  products.forEach(p => {
+    // Regular product card
+    wrap.innerHTML += `
+      <div class="card">
+        <img src="${p.img}" alt="${p.name}">
+        <div class="card-body">
+          <h3>${p.name}</h3>
+          <p class="price">Rs ${p.price}</p>
+          <button class="btn" onclick="add(${p.id})">Add To Cart</button>
+        </div>
+      </div>`;
+
+    // Dealer product card
+    dealerWrap.innerHTML += `
+      <div class="card">
+        <img src="${p.img}" alt="${p.name}">
+        <div class="card-body">
+          <h3>${p.name}</h3>
+          <input type="number" placeholder="Bulk Qty">
+          <button class="btn">Submit Bulk Order</button>
+        </div>
+      </div>`;
+  });
+}
+
+// Render categories with Font Awesome icons
+function renderCategories() {
+  const wrap = document.getElementById('categories');
+  wrap.innerHTML = '';
+  categories.forEach(c => {
+    wrap.innerHTML += `
+      <div class="card" style="text-align:center;padding:30px;">
+        <i class="${c.icon}" style="font-size:40px;color:var(--orange);margin-bottom:12px;"></i>
+        <div class="card-body">
+          <h3>${c.name}</h3>
+          <p>${c.desc}</p>
+        </div>
+      </div>`;
+  });
+}
+
+// Cart functions
+function add(id) {
+  cart.push(products.find(p => p.id === id));
+  save();
+  renderCart();
+}
+
+function save() {
+  localStorage.setItem('cart', JSON.stringify(cart));
+  document.getElementById('cartCount').innerText = cart.length;
+}
+
+function renderCart() {
+  const wrap = document.getElementById('cartItems');
+  wrap.innerHTML = '';
+  let total = 0;
+  cart.forEach((p, i) => {
+    total += p.price;
+    wrap.innerHTML += `
+      <div class="cart-item">
+        ${p.name} $${p.price}
+        <button onclick="remove(${i})">X</button>
+      </div>`;
+  });
+  document.getElementById('total').innerText = total;
+}
+
+function remove(i) {
+  cart.splice(i, 1);
+  save();
+  renderCart();
+}
+
+function checkout() {
+  if (cart.length === 0) {
+    alert('Your cart is empty!');
+    return;
+  }
+  alert('Order placed successfully!');
+  cart = [];
+  save();
+  renderCart();
+}
+
+function toggleFAQ(el) {
+  const item = el.parentElement;
+  
+  // Close other open items (optional for clean look)
+  document.querySelectorAll('.faq-item').forEach(faq => {
+    if (faq !== item) faq.classList.remove('active');
+  });
+
+  item.classList.toggle('active');
+}
+
+// Login and section switch
+function login() {
+  const email = document.getElementById('email').value.trim();
+  if (email === 'admin@musa.com') show('admin');
+  else show('dealers');
+}
+
+function show(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+
+// Initial render
+renderProducts();
+renderCategories();
+renderCart();
+save();
+</script>
+
+</body>
+</html>
